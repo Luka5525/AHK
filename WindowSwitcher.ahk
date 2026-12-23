@@ -1,20 +1,25 @@
 ﻿SetTitleMatchMode, 2 ;Match by title contents (doesn't have to be full title)
 
-!1:: ;Alt+1
-    if (WinExist("ahk_exe vivaldi.exe")) ;Uses PATH env variable to find process (can check in cmd whether the exe is set in the PATH)
+CapsLock::Esc
+Esc::CapsLock
+
+LAlt & 1::
+RAlt & 1::
+    if (WinExist("ahk_exe chrome.exe")) ;Uses PATH env variable to find process (can check in cmd whether the exe is set in the PATH)
     {
-        if (!WinActive("ahk_exe vivaldi.exe"))
+        if (!WinActive("ahk_exe chrome.exe"))
         {
-            WinActivate, ahk_exe vivaldi.exe
+            WinActivate, ahk_exe chrome.exe
         }
         else
-            WinMinimize, ahk_exe vivaldi.exe
+            WinMinimize, ahk_exe chrome.exe
     }
     else
-        Run, vivaldi.exe
+        Run, chrome.exe
 return
 
-!2::
+LAlt & 2::
+RAlt & 2::
     if (WinExist("ahk_exe obsidian.exe"))
     {
         if (!WinActive("ahk_exe obsidian.exe"))
@@ -28,7 +33,8 @@ return
         Run, obsidian.exe
 return
 
-!3::
+LAlt & 3::
+RAlt & 3::
     if (WinExist("ahk_exe Code.exe"))
     {
         if (!WinActive("ahk_exe Code.exe"))
@@ -42,33 +48,55 @@ return
         Run, Code.exe
 return
 
-!4::
-    if (WinExist("etx")) ;Checks window title instead of process
+LAlt & 4::
+RAlt & 4::
+    if (WinExist("Exceed")) ;Checks window title instead of process
     {
-        if (!WinActive("etx"))
+        if (!WinActive("Exceed"))
         {
-            WinActivate, etx
+            WinActivate, Exceed
         }
         else
-            WinMinimize, etx
+            WinMinimize, Exceed
     }
 return
 
-!5::
+LAlt & 5::
+RAlt & 5::
     if (WinExist("ahk_exe SumatraPDF.exe"))
     {
         if (!WinActive("ahk_exe SumatraPDF.exe"))
         {
-            WinActivate, ahk_exe SumatraPDF.exe
+            WinActivate, SumatraPDF
         }
         else
-            WinMinimize, ahk_exe SumatraPDF.exe
+            WinMinimize, SumatraPDF
     }
     else
         Run, SumatraPDF.exe
 return
 
-!8::
+LAlt & 7::
+RAlt & 7::
+    WinGet, chats, List, ChatGPT ahk_exe ChatGPT.exe
+    Loop, %chats%
+    {
+        hwnd := chats%A_Index%
+        WinGet, exStyle, ExStyle, ahk_id %hwnd%
+
+        if !(exStyle & 0x40000) ; Skip the pet
+            continue
+
+        if WinActive("ahk_id " hwnd)
+            WinMinimize, ahk_id %hwnd%
+        else
+            WinActivate, ahk_id %hwnd%
+        break
+    }
+return
+
+LAlt & 8::
+RAlt & 8::
     if (WinExist("WhatsApp"))
     {
         if (!WinActive("WhatsApp"))
@@ -80,21 +108,23 @@ return
     }
 return
 
-!9::
-    if (WinExist("Mail"))
+LAlt & 9::
+RAlt & 9::
+    if (WinExist("Outlook"))
     {
-        if (!WinActive("Mail"))
+        if (!WinActive("Outlook"))
         {
-            WinActivate, Mail
+            WinActivate, Outlook
         }
         else
-            WinMinimize, Mail
+            WinMinimize, Outlook
     }
     else
         Run, OUTLOOK.exe
 return
 
-!0::
+LAlt & 0::
+RAlt & 0::
     if (WinExist("ahk_exe Slack.exe"))
     {
         if (!WinActive("ahk_exe Slack.exe"))
